@@ -1,0 +1,17 @@
+#!name = 拦截苹果证书验证 (Anti-Revoke)
+#!desc = 强行拦截苹果 OCSP 证书验证域名，配合企业证书使用，防止由于在线验证导致的“无法验证App”或掉签。
+#!author = Gemini
+#!homepage = https://github.com
+#!icon = https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Apple.png
+#!date = 2026-07-06
+
+[Rule]
+# 核心证书验证域名
+DOMAIN,ocsp.apple.com,REJECT
+DOMAIN,ocsp2.apple.com,REJECT
+DOMAIN,valid.apple.com,REJECT
+DOMAIN,crl.apple.com,REJECT
+
+# 辅助引导验证域名
+DOMAIN-SUFFIX,ocsp-bootstrap.apple.com,REJECT
+DOMAIN-KEYWORD,certs.apple.com,REJECT
